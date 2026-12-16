@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>扫码登录</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1d2129}
+main{max-width:1320px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:18px;margin:0}
+button{font:inherit;padding:6px 14px;border:1px solid #c9cdd4;border-radius:6px;background:#fff;cursor:pointer}
+button[aria-pressed=true]{border-color:#165dff;color:#165dff}
+#finish{background:#165dff;color:#fff;border-color:#165dff}
+.toolbar{display:flex;justify-content:space-between;gap:8px;margin:12px 0 8px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+#status,#input-status{color:#4e5969}
+img,canvas{display:block;width:100%;border:1px solid #e5e6eb;background:#fff;touch-action:none;user-select:none}
+img:focus,canvas:focus{outline:2px solid #165dff}
+</style>
+<script src="relay.js" defer></script></head>
+<body><main>
+<header><div><h1>扫码登录</h1><p>在下方平台页面扫码或操作。登录成功后点「登录完成」，云浏览器会关闭，登录态保存到云端。</p></div><button id="finish" type="button">登录完成</button></header>
+<div class="toolbar"><div id="tabs" aria-label="平台标签页"></div><span id="status" role="status">正在连接…</span></div>
+<img id="frame" alt="远程平台页面，支持点击、拖动和键盘操作" tabindex="0" draggable="false" hidden>
+<canvas id="canvas" role="img" aria-label="远程平台页面，支持点击、拖动和键盘操作" tabindex="0" hidden></canvas>
+<p id="input-status" role="status" hidden></p>
+</main></body></html>

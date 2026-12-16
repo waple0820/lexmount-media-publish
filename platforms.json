@@ -1,0 +1,415 @@
+{
+ "xiaohongshu": {
+  "name": "小红书",
+  "home": "https://creator.xiaohongshu.com/",
+  "domain": "xiaohongshu.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://creator.xiaohongshu.com/new/home",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": ".d-topbar .user-info img.user_avatar",
+     "hosts": [
+      "creator.xiaohongshu.com"
+     ],
+     "wait_ms": 3000,
+     "image_loaded": true,
+     "min_size": 16,
+     "max_bottom": 140,
+     "page_text_any": [
+      "笔记管理",
+      "发布笔记"
+     ]
+    }
+   ],
+   "evidence": "On creator.xiaohongshu.com/new/home, the current account avatar in the top bar with a publishing or 笔记管理 control is sufficient. Ignore avatars in example cards. The Creator landing page or a QR/phone login wall alone is not signed in."
+  },
+  "publish": {
+   "start_url": "https://creator.xiaohongshu.com/",
+   "start_url_with_images": "https://creator.xiaohongshu.com/publish/publish?source=official&from=tab_switch&target=image",
+   "works_url": "https://creator.xiaohongshu.com/new/note-manager",
+   "post_link": {
+    "hosts": [
+     "www.xiaohongshu.com",
+     "xiaohongshu.com"
+    ],
+    "path": "/(?:explore|discovery/item)/[a-fA-F0-9]{24}",
+    "keep_query": ""
+   },
+   "guide": "带图时起始页就是图文上传页 /publish/publish?target=image，页面上只有一个 input.upload-input[type=file]。第一张用 selector \"input.upload-input\"；上传后页面切到编辑器（显示「图片编辑 1/18」）。若弹出「图片可以编辑啦」提示，点「我知道了」关掉。第二张用 \".img-list input[type=file][multiple]\"，计数变为 2/18 即成功。随后填标题和正文，点底部红色「发布」。以发布后的平台提示，或笔记管理里对应标题和状态（审核中）为回执。"
+  }
+ },
+ "weibo": {
+  "name": "微博",
+  "home": "https://weibo.com/",
+  "domain": "weibo.com",
+  "extra_domains": [
+   "weibo.cn"
+  ],
+  "login": {
+   "entry_url": "https://weibo.com/",
+   "redirects": [
+    {
+     "path_prefix": "/newlogin",
+     "url": "https://passport.weibo.com/sso/signin?entry=miniblog&url=https%3A%2F%2Fweibo.com%2F",
+     "wait_selector": "input, canvas, img"
+    }
+   ],
+   "signed_in": [
+    {
+     "selector": ".woo-tab-nav a[href] img",
+     "hosts": [
+      "weibo.com",
+      "www.weibo.com"
+     ],
+     "image_loaded": true,
+     "min_size": 20,
+     "max_bottom": 100,
+     "href_pattern": "^/u/\\d+/?$"
+    }
+   ],
+   "evidence": "On desktop Weibo, look at the small circular current-account avatar in the fixed top navigation, immediately to the right of the home/feed, video and message icons, near the settings controls. That avatar occupies the My Profile slot and links to the current account’s /u/ profile. An identifiable avatar in that slot is enough; there is no need to open its menu or see a username. In a wide viewport the navigation may be centered, so do not assume the avatar is at the outer right edge of the screen. Ignore avatars in feed cards or the suggestions column. A Passport QR login screen, guest page or skeleton does not count."
+  },
+  "publish": {
+   "start_url": "https://weibo.com/",
+   "start_url_with_images": "",
+   "works_url": "https://weibo.com/",
+   "post_link": {
+    "hosts": [
+     "weibo.com",
+     "www.weibo.com",
+     "m.weibo.cn"
+    ],
+    "path": "/(?:[0-9]+|detail|status)/[a-zA-Z0-9]+",
+    "keep_query": ""
+   },
+   "guide": "发布框在首页顶部（提示「有什么新鲜事想分享给大家？」）。普通微博没有标题栏，标题和正文合并填入同一个编辑器。点「发送」一次。回执取新微博链接，或个人主页里显示「刚刚」的同文微博。不要把个人主页、转发框当发布框。"
+  }
+ },
+ "zhihu": {
+  "name": "知乎",
+  "home": "https://www.zhihu.com/creator",
+  "domain": "zhihu.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://www.zhihu.com/creator",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": "button.AppHeader-profileEntry img.AppHeader-profileAvatar, .AppHeader-profile button img",
+     "wait_ms": 2500,
+     "image_loaded": true,
+     "absent_text": [
+      "登录"
+     ]
+    }
+   ],
+   "evidence": "The current-account avatar in the global header (usually right-hand side, My Profile / account slot) is by itself sufficient when no active login dialog overlaps. No need to open the dropdown. An authenticated Creator Center with current-account works controls also counts. A public article, author avatar, or a public Creator Center landing page alone does not count."
+  },
+  "publish": {
+   "start_url": "https://www.zhihu.com/creator",
+   "start_url_with_images": "",
+   "works_url": "https://www.zhihu.com/creator",
+   "post_link": {
+    "hosts": [
+     "zhuanlan.zhihu.com",
+     "www.zhihu.com"
+    ],
+    "path": "/(?:p/[0-9]+|question/[0-9]+/answer/[0-9]+)",
+    "keep_query": ""
+   },
+   "guide": "文章编辑器在 zhuanlan.zhihu.com/write，不要去找问题或代写回答。标题框 placeholder 为「请输入标题（最多 100 个字）」，下方是正文。如需要专栏或额外权限而用户没有指定，停止，不自行选择。进入编辑器或填写时若弹出「绑定手机号后可以提问」「设置手机号」之类的提示，那只是推荐，不影响发文章：点关闭、「暂不」或「以后再说」后继续填稿和发布。只有点「发布」后平台明确提示必须绑定手机号才能发布、且没有关闭或跳过的选项时，才按账号设置问题停止返回。判断成功用发布提示、文章链接或创作中心作品状态。"
+  }
+ },
+ "toutiao": {
+  "name": "头条号",
+  "home": "https://mp.toutiao.com/",
+  "domain": "toutiao.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://mp.toutiao.com/",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": ".user-auth-avator img.auth-avator-img",
+     "hosts": [
+      "mp.toutiao.com"
+     ],
+     "wait_ms": 3000,
+     "image_loaded": true,
+     "min_size": 16,
+     "max_bottom": 140,
+     "page_text_any": [
+      "作品管理",
+      "草稿箱",
+      "在头条创作的第"
+     ]
+    }
+   ],
+   "evidence": "At mp.toutiao.com, a personal avatar in the top-right account header with 作品管理 or 草稿箱 in the creator sidebar, or the personal 在头条创作的第…天 header, is decisive evidence of login. 请完善账号信息, a banner about unlocking publishing, and blue tutorial popovers restrict features or guide navigation; they are not login prompts. Ignore avatars in articles and recommendations."
+  },
+  "publish": {
+   "start_url": "https://mp.toutiao.com/profile_v4/graphic/publish",
+   "start_url_with_images": "",
+   "works_url": "https://mp.toutiao.com/",
+   "post_link": {
+    "hosts": [
+     "www.toutiao.com",
+     "toutiao.com",
+     "m.toutiao.com"
+    ],
+    "path": "/(?:article/[0-9]+|i[0-9]+)",
+    "keep_query": ""
+   },
+   "guide": "起始页是 /profile_v4/graphic/publish。标题是 placeholder 含「请输入文章标题」的 textarea；不要把稿件填进「AI 帮你写」输入框。正文填实际正文编辑器，不改为微头条。强制选项没有明确授权就停。点「预览并发布」后会出现确认，再点其中的「确认发布」一次。作品管理里的「审核中」属于平台已接收，不等同于公开。"
+  }
+ },
+ "bilibili": {
+  "name": "B 站动态",
+  "home": "https://t.bilibili.com/",
+  "domain": "bilibili.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://www.bilibili.com/",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": ".right-entry .v-popover-wrap .header-entry-mini",
+     "image_loaded": true,
+     "absent_text": [
+      "登录"
+     ]
+    }
+   ],
+   "evidence": "The public home page and dynamic feed can both display creators’ avatars when logged out. The current-account avatar in the right side of the global navigation header, replacing the 登录 button, is sufficient without opening its menu; the actual account slot is the first avatar menu, not the feed. An enabled own-account dynamic composer also counts. A top-right 登录 button or active login dialog without signed-in evidence indicates logged out."
+  },
+  "publish": {
+   "start_url": "https://t.bilibili.com/",
+   "start_url_with_images": "",
+   "works_url": "https://t.bilibili.com/",
+   "post_link": {
+    "hosts": [
+     "t.bilibili.com",
+     "www.bilibili.com"
+    ],
+    "path": "/(?:[0-9]+|opus/[0-9]+)",
+    "keep_query": ""
+   },
+   "guide": "动态页同一个页面里有「好的标题更容易获得支持，选填20字」和「有什么想和大家分享的？」两个输入区，正文整段填，不要逐字模拟；标题超限时不要静默截断。点「发布」后可能弹出「动态发布规范」弹窗，其中「确认并发送」才是真正的提交，只点一次。用成功提示或个人动态中与稿件匹配的新条目作回执。"
+  }
+ },
+ "baijiahao": {
+  "name": "百家号",
+  "home": "https://baijiahao.baidu.com/builder/rc/home",
+  "domain": "baidu.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://baijiahao.baidu.com/builder/rc/home",
+   "redirects": [],
+   "signed_in": [],
+   "evidence": "Logged in shows the Baijiahao creator dashboard (baijiahao.baidu.com/builder/rc/…) with a left navigation such as 首页, 发布, 内容管理 and the account name or avatar at the top. The purple landing page with the 登录/注册百家号 button, or a Baidu passport QR or password dialog, means logged out."
+  },
+  "publish": {
+   "start_url": "https://baijiahao.baidu.com/builder/rc/edit?type=news",
+   "start_url_with_images": "",
+   "works_url": "https://baijiahao.baidu.com/builder/rc/content",
+   "post_link": {
+    "hosts": [
+     "baijiahao.baidu.com",
+     "mbd.baidu.com"
+    ],
+    "path": "/s",
+    "keep_query": "id"
+   },
+   "guide": "起始页是百家号图文编辑器 /builder/rc/edit?type=news。标题框和正文编辑器在同一页；正文是富文本区域，整段粘贴。封面区若可选「无封面」或「自动」，在稿件没有图片时选它；只能上传封面且稿件无图时，返回 media_required。「发布」只点一次；若出现原创声明、分类等必选项，只选平台默认值，拿不准就停止。回执取发布成功提示，或内容管理里与标题一致的条目及其状态（审核中也算已接收）。"
+  }
+ },
+ "sohu": {
+  "name": "搜狐号",
+  "home": "https://mp.sohu.com/",
+  "domain": "sohu.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://mp.sohu.com/",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": ".login-after img.login-avatar",
+     "max_bottom": 90,
+     "wait_ms": 6000,
+     "absent_text": [
+      "登录"
+     ],
+     "note": "右上角出现当前账号的头像（未登录时这里是「登录」）"
+    }
+   ],
+   "evidence": "mp.sohu.com shows the same public article feed whether or not the user is signed in, so the feed itself proves nothing. Signed in: an account avatar at the top right of the header (often a default globe icon) and no 登录 link. Signed out: a 登录 link at the top right, or a passport login dialog."
+  },
+  "publish": {
+   "start_url": "https://mp.sohu.com/mpfe/v4/contentManagement/news/addarticle",
+   "start_url_with_images": "",
+   "works_url": "https://mp.sohu.com/",
+   "post_link": {
+    "hosts": [
+     "www.sohu.com",
+     "m.sohu.com"
+    ],
+    "path": "/a/[0-9]+_[0-9]+",
+    "keep_query": ""
+   },
+   "guide": "起始页是搜狐号的发文页 /mpfe/v4/contentManagement/news/addarticle；若被带回首页，从创作后台的「发布内容」或「写文章」进入图文编辑器。标题和正文分开填写。封面若必填且稿件无图，返回 media_required。「发布」只点一次，以成功提示或内容管理列表中的同名稿件为回执。"
+  }
+ },
+ "netease": {
+  "name": "网易号",
+  "home": "https://mp.163.com/",
+  "domain": "163.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://mp.163.com/",
+   "redirects": [],
+   "signed_in": [],
+   "evidence": "Logged in shows the NetEase creator backend (mp.163.com) with a left navigation for publishing and content management and the account name. The dark landing page with the 邮箱登录 / 手机号登录 form means logged out."
+  },
+  "publish": {
+   "start_url": "https://mp.163.com/subscribe_v4/index.html#/article-publish",
+   "start_url_with_images": "",
+   "works_url": "https://mp.163.com/",
+   "post_link": {
+    "hosts": [
+     "www.163.com",
+     "m.163.com"
+    ],
+    "path": "/dy/article/[A-Z0-9]{16}\\.html",
+    "keep_query": ""
+   },
+   "guide": "起始页是网易号后台的图文发布页；若落在首页，点左侧「内容发布」或「发表文章」进入。标题和正文分开填写。封面若可选自动或单图以外的无图模式就选它，必须上传封面且稿件无图时返回 media_required。「发布」只点一次，回执取成功提示或内容管理中的同名稿件和状态。"
+  }
+ },
+ "jianshu": {
+  "name": "简书",
+  "home": "https://www.jianshu.com/",
+  "domain": "jianshu.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://www.jianshu.com/",
+   "redirects": [],
+   "signed_in": [],
+   "evidence": "Logged in shows the jianshu.com header with the current account avatar (and its menu) instead of the 注册 and 登录 buttons next to 写文章. The header with 注册/登录 buttons, the sign-in page with phone/password fields, or a toast reading 继续操作前请注册或者登录 means logged out. An empty writer layout with only 新建文集 and 新建文章 is not evidence of login."
+  },
+  "publish": {
+   "start_url": "https://www.jianshu.com/writer#/",
+   "start_url_with_images": "",
+   "works_url": "https://www.jianshu.com/writer#/",
+   "post_link": {
+    "hosts": [
+     "www.jianshu.com"
+    ],
+    "path": "/p/[0-9a-f]{12}",
+    "keep_query": ""
+   },
+   "guide": "起始页是简书写作页 /writer#/。左侧是文集，中间是文章列表：先在现有文集里点「新建文章」，不要新建文集或改动别的文章。新文章编辑器上方是标题输入框，下方是正文。简书会自动保存草稿，填完后点「发布文章」一次。若要求绑定手机号或实名，按账号设置问题返回。回执取发布成功提示或文章的公开链接（/p/ 开头）。"
+  }
+ },
+ "yiche": {
+  "name": "易车号",
+  "home": "https://mp.yiche.com/",
+  "domain": "yiche.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://mp.yiche.com/",
+   "redirects": [],
+   "signed_in": [],
+   "evidence": "Logged in shows the Yiche creator backend (mp.yiche.com) with publishing and content management navigation and the account avatar. The i.yiche.com page with 短信登录 / 账号密码登录 and the 易车App扫码登录 QR code means logged out."
+  },
+  "publish": {
+   "start_url": "https://mp.yiche.com/",
+   "start_url_with_images": "",
+   "works_url": "https://mp.yiche.com/",
+   "post_link": {
+    "hosts": [],
+    "path": "",
+    "keep_query": ""
+   },
+   "guide": "起始页是易车号创作后台 mp.yiche.com。从「发布」或「写文章」进入图文编辑器（不要选视频、动态或问答），标题和正文分开填写；车型、分类等必选项只选默认值，拿不准就停止。封面必填且稿件无图时返回 media_required。「发布」只点一次，回执取成功提示或内容管理中的同名稿件。"
+  }
+ },
+ "xueqiu": {
+  "name": "雪球",
+  "home": "https://xueqiu.com/",
+  "domain": "xueqiu.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://xueqiu.com/",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": ".user__col--lf a.avatar img",
+     "href_pattern": "^/u/[0-9]+$",
+     "max_bottom": 160,
+     "image_loaded": true,
+     "wait_ms": 6000,
+     "page_text_any": [
+      "我的资产",
+      "创作者中心"
+     ],
+     "absent_text": [
+      "立即登录"
+     ],
+     "note": "左侧栏顶部是当前账号的头像卡片（链接 /u/数字），侧栏有「我的资产」「创作者中心」，没有「立即登录」"
+    }
+   ],
+   "evidence": "Signed in: the left column starts with the current account card (avatar, name, 关注/粉丝 counts and a 发帖 button), the left navigation lists 我的资产 and 创作者中心, and a 发表你的观点 composer sits above the feed. The top bar has no account avatar even when signed in, so do not look for one there. Signed out: a 立即登录/注册 panel with 验证码登录 / 账号密码登录 / 二维码登录 tabs."
+  },
+  "publish": {
+   "start_url": "https://mp.xueqiu.com/writeV2/",
+   "start_url_with_images": "",
+   "works_url": "https://mp.xueqiu.com/",
+   "post_link": {
+    "hosts": [
+     "xueqiu.com",
+     "www.xueqiu.com"
+    ],
+    "path": "/[0-9]+/[0-9]+",
+    "keep_query": ""
+   },
+   "guide": "起始页是雪球长文编辑器 mp.xueqiu.com/writeV2/，上方是「请输入标题」，下方是正文。「封面图片」不是必填，稿件无图时跳过。分享范围保持「公开」。点底部「预览发布」，在预览里再确认发布一次。回执取成功提示或文章链接（xueqiu.com/用户 ID/文章 ID）。"
+  }
+ },
+ "douban": {
+  "name": "豆瓣",
+  "home": "https://www.douban.com/",
+  "domain": "douban.com",
+  "extra_domains": [],
+  "login": {
+   "entry_url": "https://accounts.douban.com/passport/login",
+   "redirects": [],
+   "signed_in": [
+    {
+     "selector": ".top-nav-info .nav-user-account a",
+     "max_bottom": 40,
+     "wait_ms": 5000,
+     "page_text_any": [
+      "的账号"
+     ],
+     "note": "页面顶部导航出现「xxx的账号」（登录页的表单不论登没登录都会显示）"
+    }
+   ],
+   "evidence": "The accounts.douban.com passport page shows its 短信登录 / 密码登录 form even for a signed-in user, so the form proves nothing. Signed in: the thin top navigation bar shows the account menu \"<name>的账号\" with 提醒 and 豆邮. Signed out: that bar has no account menu."
+  },
+  "publish": {
+   "start_url": "https://www.douban.com/note/create",
+   "start_url_with_images": "",
+   "works_url": "https://www.douban.com/mine/",
+   "post_link": {
+    "hosts": [
+     "www.douban.com"
+    ],
+    "path": "/note/[0-9]+",
+    "keep_query": ""
+   },
+   "guide": "起始页是豆瓣日记编辑页 /note/create。上方是标题，下方是正文编辑器；隐私和回应权限保持默认。点「发布」一次。若弹出验证码或要求绑定手机号，验证码可调用 request_human，账号设置问题按规则返回。回执取发布后跳转的日记页链接（/note/数字/）。"
+  }
+ }
+}

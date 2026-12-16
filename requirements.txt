@@ -1,0 +1,4 @@
+lexmount==0.10.0        # contexts.py, login_check.py, login_relay.py
+websockets>=15,<16      # login_relay.py (CDP over WebSocket)
+playwright==1.52.0      # contexts.open_login_page, login_check.known_login_state
+# publish.py uses the standard library only.
