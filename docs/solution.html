@@ -168,8 +168,9 @@ client.sessions.delete(session_id=session.id)   # 登录态保存在 Context 里
     <tr><th>项目</th><th>说明</th></tr>
     <tr><td class="k">创建任务</td><td><code>POST https://api.lexmount.cn/v2/browser-agent/runs</code>；请求头 <code>Project-Id</code>、<code>API-Key</code>、<code>BASE-URL: https://api-beijing.lexmount.cn</code>（云浏览器所在地址）、<code>Idempotency-Key</code>（8–128 位，同一篇稿件重试时不变，避免重复发帖）</td></tr>
     <tr><td class="k">请求内容</td><td><code>query</code>（发布指令和稿件，8000 字以内）、<code>context_id</code>、<code>start_url</code>（平台发布页）、<code>metadata</code>（自定义标记）、<code>human_intervention_enabled</code>（遇到验证时交还真人）</td></tr>
-    <tr><td class="k">配图</td><td>改用 <code>multipart/form-data</code>：字段 <code>request</code> 放上面的 JSON，图片按顺序用 <code>files</code> 字段逐个上传；每篇最多 20 张、单张不超过 5 MB，PNG 或 JPEG</td></tr>
+    <tr><td class="k">配图</td><td>改用 <code>multipart/form-data</code>：字段 <code>request</code> 放上面的 JSON，图片按顺序用 <code>files</code> 字段逐个上传；每篇最多 20 张、单张不超过 5 MB，PNG 或 JPEG。平台收到后按上传顺序把文件重命名为 <code>1.png</code>、<code>2.png</code>……，在 <code>query</code> 里用「第几张」指代图片，不要依赖原文件名。已实测 20 张、单张接近 5 MB（合计约 98 MB）：上传约 1 分钟，Agent 按顺序全部放入页面，字节数一致</td></tr>
     <tr><td class="k">查询结果</td><td><code>GET /v2/browser-agent/runs/{id}</code> 轮询。结束后看 <code>stop_reason</code> 是否为 <code>completed</code>，再读 <code>output</code></td></tr>
+    <tr><td class="k">内容审核</td><td>稿件或任务结果未通过内容审核时，任务以 <code>failed</code> 结束、没有 <code>output</code>。目前对外的 <code>error.code</code> 是 <code>internal_error</code>：结果被拦时 <code>stop_reason</code> 为 <code>blocked</code>，提交的内容被拦时 <code>error.details.internal_code</code> 为 <code>runtime_rejected</code>。这两种情况按「内容未通过审核」处理，修改内容后再提交，不要原样重试；同时兼容 <code>content_moderation_blocked</code>、<code>moderation_unavailable</code> 两个错误码</td></tr>
     <tr><td class="k">结果格式</td><td>在 <code>query</code> 里要求 Agent 最后返回 JSON，例如 <code>{"status":"submitted","receipt":"平台回执或作品链接"}</code>；失败时返回 <code>{"status":"failed","reason":"..."}</code>。只有拿到平台回执才算发布成功</td></tr>
     <tr><td class="k">人工验证</td><td>任务遇到验证码、安全验证时，状态里会带 <code>intervention</code>（含 <code>url</code>、<code>summary</code>、<code>expires_at</code>）。把链接交给客户处理，完成后调用 <code>POST /runs/{id}/interventions/{intervention_id}/complete</code>，任务继续</td></tr>
     <tr><td class="k">取消</td><td><code>POST /runs/{id}/cancel</code></td></tr>
@@ -199,7 +200,7 @@ client.sessions.delete(session_id=session.id)   # 登录态保存在 Context 里
     <li><b>扫码登录</b>：开会话、打开登录页、在点指页面里展示画面，用测试账号扫码，确认判断为已登录后关闭会话。</li>
     <li><b>登录态保留</b>：重新开一个会话，直接打开平台创作页，应当不再要求登录。</li>
     <li><b>只填不发</b>：创建发布任务，在 <code>query</code> 里要求「填写标题、正文和图片后停止，不点发布，返回已填写的内容」；查看结果和画面，确认填写正确。</li>
-    <li><b>带图</b>：先 2 张，再 20 张（单张接近 5 MB），确认图片按顺序全部上传。</li>
+    <li><b>带图</b>：先 2 张，再 20 张（单张接近 5 MB），确认图片按顺序全部上传。Lexmount 已在 cn 环境用同样规格实测通过，这一步用于确认点指自己的调用方式。</li>
     <li><b>人工验证</b>：如果遇到验证，打开 <code>intervention.url</code> 处理，调用 complete 后确认任务继续。</li>
     <li><b>真实发布</b>：发一篇测试内容，确认拿到回执；到平台上核对作品和展示的 IP 属地。</li>
     <li><b>幂等</b>：用同一个 <code>Idempotency-Key</code> 再提交一次，应当返回同一个任务，不会重复发帖。</li>

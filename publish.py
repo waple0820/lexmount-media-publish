@@ -76,7 +76,8 @@ REASONS = {'login_unconfirmed': '发布时未确认当前账号已登录，请�
            'media_required': '平台要求配图，本次稿件未提供，未提交。',
            'account_action_required': '账号需要先在平台完成设置，稿件未发布。',
            'context_locked': '登录态仍在保存（Context 写锁未释放），稿件未提交。',
-           'intervention_expired': '人工验证窗口已超时关闭。'}
+           'intervention_expired': '人工验证窗口已超时关闭。',
+           'content_blocked': '稿件或结果未通过内容审核，请修改内容后再提交，不要原样重试。'}
 
 
 class GatewayError(RuntimeError):
@@ -267,6 +268,10 @@ def parse_run(run):
             result['reason'] = 'context_locked'
         elif run.get('stop_reason') == 'intervention_expired':
             result['reason'] = 'intervention_expired'
+        elif (error.get('code') == 'content_moderation_blocked' or run.get('stop_reason') == 'blocked'
+              or (error.get('details') or {}).get('internal_code') == 'runtime_rejected'):
+            # today the gateway reports moderation blocks as internal_error; match both shapes
+            result['reason'] = 'content_blocked'
         else:
             result['reason'] = _text(error.get('code'))[:60]
     # A failed run that already clicked submit may have posted: report unknown, never failed.

@@ -133,9 +133,10 @@ python3 -m unittest
 - `login_relay.py` 是演示用的单进程服务：窗口登记在内存里，默认只监听 `127.0.0.1`，没有用户鉴权。正式接入时需要放到自己的登录体系和 HTTPS 后面，并把窗口与客户、Context 绑定；访问地址里的 token 是唯一凭证，不要写进日志。
 - H.264 画面依赖浏览器 WebCodecs 和安全上下文（HTTPS 或 localhost），以及云浏览器侧提供 `Lexmount.getCapabilities` / `startScreencast`；任一不满足就只用截图。中间经过 nginx 等反向代理时需要关闭缓冲（服务端已发送 `X-Accel-Buffering: no`）。
 - 已登录判定规则和发布指引是 2026-12 的观察结果，平台改版后可能失效；`platforms.json` 是数据，可以直接更新，`platforms.py` 会校验所有地址仍在平台域名内。百家号、网易号、简书、易车号的发布指引尚未用真实账号验证过。
+- 内容审核：稿件或结果未通过审核时，目前对外返回 `error.code=internal_error`（结果被拦时 `stop_reason=blocked`，提交内容被拦时 `error.details.internal_code=runtime_rejected`），应按「内容未通过审核」处理，修改内容后再提交，不要原样重试；同时兼容 `content_moderation_blocked`、`moderation_unavailable`。
 - 登录判定只是辅助：真正发布时 Browser Agent 会在发布页再确认一次登录（指令里的 preflight），确认不了就停止并返回 `login_unconfirmed`。
 - 本实现不包含任何绕过平台风控的手段：不修改设备指纹、不切换 IP 或 UA、不自动识别验证码、不调用平台私有接口。扫码和验证码一律交给客户本人在转发窗口或人工处理窗口里完成。
-- 发布会话的 Browser Agent 托管版目前不接受 `model`、`recording_persistent` 等字段，本实现不发送它们。若有图请求返回 HTTP 415，说明当前项目还没有开通图片上传，请联系 Lexmount。
+- 发布会话的 Browser Agent 托管版目前不接受 `model`、`recording_persistent` 等字段，本实现不发送它们。有图请求已在 cn 环境实测：20 张、单张接近 5 MB 可以全部按顺序上传。平台会按上传顺序把文件重命名为 `1.png`、`2.png`……，不要依赖原文件名。
 
 ## 许可
 

@@ -207,6 +207,17 @@ class ParseRunTest(unittest.TestCase):
                                                                'details': {'upstream': {'message': 'context_lock_failed'}}}))
         self.assertEqual((result['status'], result['reason']), ('failed', 'context_locked'))
 
+    def test_content_blocked(self):
+        for kw in ({'stop_reason': 'blocked', 'error': {'code': 'internal_error'}},
+                   {'error': {'code': 'internal_error', 'details': {'internal_code': 'runtime_rejected'}}},
+                   {'stop_reason': 'blocked', 'error': {'code': 'content_moderation_blocked', 'details': {'stage': 'output'}}}):
+            result = publish.parse_run(run(status='failed', **kw))
+            self.assertEqual((result['status'], result['reason']), ('failed', 'content_blocked'))
+        # blocked after the submit click may already have posted
+        result = publish.parse_run(run(status='failed', stop_reason='blocked', error={'code': 'internal_error'},
+                                       actions=[CLICK_SUBMIT]))
+        self.assertEqual(result['status'], 'unknown')
+
     def test_post_link(self):
         self.assertEqual(publish.post_link('baijiahao', 'https://baijiahao.baidu.com/s?id=1790000000000&from=x#y'),
                          'https://baijiahao.baidu.com/s?id=1790000000000')
