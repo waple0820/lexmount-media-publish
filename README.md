@@ -136,3 +136,7 @@ python3 -m unittest
 - 登录判定只是辅助：真正发布时 Browser Agent 会在发布页再确认一次登录（指令里的 preflight），确认不了就停止并返回 `login_unconfirmed`。
 - 本实现不包含任何绕过平台风控的手段：不修改设备指纹、不切换 IP 或 UA、不自动识别验证码、不调用平台私有接口。扫码和验证码一律交给客户本人在转发窗口或人工处理窗口里完成。
 - 发布会话的 Browser Agent 托管版目前不接受 `model`、`recording_persistent` 等字段，本实现不发送它们。若有图请求返回 HTTP 415，说明当前项目还没有开通图片上传，请联系 Lexmount。
+
+## 许可
+
+本项目以 [Apache License 2.0](LICENSE) 开源。
